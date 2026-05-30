@@ -1,0 +1,56 @@
+from tkinter import *
+from tkinter import messagebox
+
+def click(x):
+    e.insert(END, x)  # Fixed: 'inserter' → 'insert'
+
+def igual():
+    try:
+        if "/0" in e.get():
+            messagebox.showerror("Error", "No se puede dividir entre 0")
+        else:
+            r = eval(e.get())
+            e.delete(0, END)
+            e.insert(0, r)
+    except: 
+        messagebox.showerror("Error", "Cuenta invalida")
+
+v = Tk() 
+v.title("Calculadora")
+v.geometry("260x330")
+v.config(bg="#202020")
+
+e = Entry(v, font=("Arial", 20), justify="right", width=12)
+e.pack(pady=10)
+
+f = Frame(v, bg="#202020")
+f.pack()
+
+botones = [  
+    ["7", "8", "9", "/"],
+    ["4", "5", "6", "*"],
+    ["1", "2", "3", "-"],
+    ["0", "C", "=", "+"]
+]
+
+for fila in botones:
+    fila_frame = Frame(f, bg="#202020")
+    fila_frame.pack()
+
+    for b in fila:  
+        if b == "=":
+            Button(fila_frame, text=b, width=5, height=2,
+                   font=("Arial", 18),
+                   command=igual).pack(side=LEFT, padx=2, pady=2)
+        elif b == "C":
+            Button(fila_frame, text=b, width=5, height=2,
+                   font=("Arial", 18),
+                   command=lambda: e.delete(0, END)
+                   ).pack(side=LEFT, padx=2, pady=2)
+        else:
+            Button(fila_frame, text=b, width=5, height=2, 
+                   font=("Arial", 18),
+                   command=lambda x=b: click(x)
+                   ).pack(side=LEFT, padx=2, pady=2)
+
+v.mainloop()
